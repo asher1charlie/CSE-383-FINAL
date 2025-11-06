@@ -1,0 +1,8 @@
+password/
+*.db
+*.key
+*.crt
+*.pem
+*.log
+*.pid
+*.sock
