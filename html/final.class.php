@@ -110,7 +110,7 @@ class final_rest
  *     HTTP/1.1 200 OK
  *     {
  *              "status":0,
- *              "message": ""
+ *              "message": "Log entry added for request: '$request'"
  *     }
  *
  * @apiError Invalid data types
@@ -123,7 +123,15 @@ class final_rest
  *     }
  *
  */
-  public static function addLog ($level, $systemPrompt, $userPrompt, $chatResponse, $inputTokens, $outputTokens) {
+  public static function addLog ($request, $weather1, $weather2, $openai) {
+		try {
+			EXEC_SQL("insert into log (request, weather1, weather2, openai1) values (?,?,?,?)", $request, $weather1, $weather2, $openai);
+			$retData["status"] = 0;
+			$retData["message"] = "Log entry added for request: '$request'";
+		} catch (Exception $e) {
+			$retData["status"] = 1;
+			$retData["message"] = $e->getMessage();
+		}
 		return json_encode ($retData);
   }
   
