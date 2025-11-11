@@ -88,6 +88,11 @@ class final_rest
  *
  */
   public static function getLevel () {
+		try {
+
+		} catch (Exception $e) {
+
+		}
 		return json_encode ($retData);
   }
 
@@ -175,6 +180,41 @@ class final_rest
  *
  */
   public static function getLog ($date, $numRecords) {
+		try {
+			// See if date is provided
+			if (!empty($date)) {
+				$sql = "SELECT logid, timestamp, request, weather1, weather2, openai1 
+						FROM log
+						WHERE timestamp >= ?
+						ORDER BY timestamp DESC LIMIT ?";
+
+				if (!empty($numRecords) && is_numeric($numRecords)) {
+					$sql .= "LIMIT ?";
+					$results = QUERY_SQL($sql, $date, intval($numRecords));
+
+				} else {
+					$results = QUERY_SQL($sql, $date);
+
+				}
+			// No date provided		
+			} else {
+				$sql = "SELECT logid, timestamp, request, weather1, weather2, openai1
+						FROM log
+						ORDER BY timestamp DESC";
+				if (!empty($numRecords) && is_numeric($numRecords)) {
+					$sql .= " LIMIT ?";
+					$results = QUERY_SQL($sql, intval($numRecords));
+				} else {
+					$results = QUERY_SQL($sql);
+				}
+			}
+			$retData["status"] = 0;
+			$retData["message"] = "Retrieved " . count($results) . " log records";
+			$retData["result"] = $results;
+		} catch (Exception $e) {
+			$retData["status"] = 1;
+			$retData["message"] = $e->getMessage();
+		}
 		return json_encode ($retData);
   }
   
