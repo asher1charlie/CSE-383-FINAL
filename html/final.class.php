@@ -89,24 +89,23 @@ class final_rest
  */
   public static function getLevel () {
 		try {
-
+			
 		} catch (Exception $e) {
-
+			$retData["status"] = 1;
+			$retData["message"] = $e->getMessage();
 		}
 		return json_encode ($retData);
   }
 
 /**
- * @api  /api/v1/addLog/
- * @apiName addLog
+ * @api  /api/v1/addTransaction/
+ * @apiName addTransaction
  * @apiDescription Add record to logfile
  *
- * @apiParam {string} level
- * @apiParam {String} systemPrompt
- * @apiParam {String} userPrompt
- * @apiParam {string} chatResponse
- * @apiParam {Integer} inputTokens
- * @apiParam {Integer} outputTokens
+ * @apiParam {string} request
+ * @apiParam {string} weather1
+ * @apiParam {string} weather2
+ * @apiParam {string} openai
  *
  * @apiSuccess {Integer} status
  * @apiSuccess {string} message
@@ -115,7 +114,7 @@ class final_rest
  *     HTTP/1.1 200 OK
  *     {
  *              "status":0,
- *              "message": "Log entry added for request: '$request'"
+ *              "message": "Transaction entry added for request: '$request'"
  *     }
  *
  * @apiError Invalid data types
@@ -128,11 +127,11 @@ class final_rest
  *     }
  *
  */
-  public static function addLog ($request, $weather1, $weather2, $openai) {
+  public static function addTransaction ($request, $weather1, $weather2, $openai) {
 		try {
-			EXEC_SQL("insert into log (request, weather1, weather2, openai1) values (?,?,?,?)", $request, $weather1, $weather2, $openai);
+			EXEC_SQL("insert into transactions (request, weather1, weather2, openai1) values (?,?,?,?)", $request, $weather1, $weather2, $openai);
 			$retData["status"] = 0;
-			$retData["message"] = "Log entry added for request: '$request'";
+			$retData["message"] = "Transactions entry added for request: '$request'";
 		} catch (Exception $e) {
 			$retData["status"] = 1;
 			$retData["message"] = $e->getMessage();
@@ -142,11 +141,10 @@ class final_rest
   
 
 /**
- * @api  /api/v1/getLog/
- * @apiName getLog
- * @apiDescription Retrieve Log Records
+ * @api  /api/v1/getTransaction/
+ * @apiName getTransaction
+ * @apiDescription Retrieve Transaction Records
  *
- * @apiParam {string} date
  * @apiParam {String} numRecords
  *
  * @apiSuccess {Integer} status
@@ -159,13 +157,12 @@ class final_rest
  *              "message": ""
  *              "result": [
  *                { 
- *                  timeStamp: "YYYY-MM-DD HH:MM:SS",
- *                  level: "",
- *                  systemPrompt: "",
- *                  userPrompt: "",
- *                  chatResponse: "",
- *                  inputTokens: 0,
- *                  outputTokens: 0
+ * 					"logid": 0
+ *                  "timeStamp": "YYYY-MM-DD HH:MM:SS",
+ *                  "request": "",
+ *                  "weather1": "",
+ *                  "weather2": "",
+ *                  "openai1": "",
  *              ]
  *     }
  *
@@ -179,45 +176,39 @@ class final_rest
  *     }
  *
  */
-  public static function getLog ($date, $numRecords) {
+  public static function getTransaction ($numrecords) {
 		try {
-			// See if date is provided
-			if (!empty($date)) {
-				$sql = "SELECT logid, timestamp, request, weather1, weather2, openai1 
-						FROM log
-						WHERE timestamp >= ?
-						ORDER BY timestamp DESC LIMIT ?";
-
-				if (!empty($numRecords) && is_numeric($numRecords)) {
-					$sql .= "LIMIT ?";
-					$results = QUERY_SQL($sql, $date, intval($numRecords));
-
-				} else {
-					$results = QUERY_SQL($sql, $date);
-
-				}
-			// No date provided		
+			if (is_numeric($numrecords)) {
+				$numrecords = (int)$numrecords;
+				$retData["result"] = GET_SQL("SELECT * FROM transactions
+												ORDER BY timestamp DESC
+												LIMIT " . $numrecords . ";");
 			} else {
-				$sql = "SELECT logid, timestamp, request, weather1, weather2, openai1
-						FROM log
-						ORDER BY timestamp DESC";
-				if (!empty($numRecords) && is_numeric($numRecords)) {
-					$sql .= " LIMIT ?";
-					$results = QUERY_SQL($sql, intval($numRecords));
-				} else {
-					$results = QUERY_SQL($sql);
-				}
+				$retData["result"] = GET_SQL("SELECT * FROM transactions;");
 			}
 			$retData["status"] = 0;
-			$retData["message"] = "Retrieved " . count($results) . " log records";
-			$retData["result"] = $results;
+			$retData["message"] = "";
 		} catch (Exception $e) {
 			$retData["status"] = 1;
 			$retData["message"] = $e->getMessage();
 		}
 		return json_encode ($retData);
   }
-  
 
+/**
+ * @api /api/v1/getAI/
+ * @apiname getAI
+ * @apiDescription Retrieve AI Summary
+ * 
+ * @apiParam 
+ * 
+ * @apiSuccess
+ * 
+ * @apiSuccessExample Success-Response:
+ * 		HTTP/1.1 200 OK
+ * 		{
+ * 			json response
+ * 		}
+ */
 }
 
