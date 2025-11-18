@@ -100,7 +100,7 @@ class final_rest
 /**
  * @api  /api/v1/addTransaction/
  * @apiName addTransaction
- * @apiDescription Add record to logfile
+ * @apiDescription Add record to transactionLog
  *
  * @apiParam {string} request
  * @apiParam {string} weather1
@@ -138,7 +138,6 @@ class final_rest
 		}
 		return json_encode ($retData);
   }
-  
 
 /**
  * @api  /api/v1/getTransaction/
