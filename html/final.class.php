@@ -1,4 +1,19 @@
 <?php 
+
+$DBSTRING = "sqlite:cse383.db";
+
+require_once 'sql.inc';
+
+if (isset($_REQUEST['action'])) {
+	$action = $_REQUEST['action'];
+
+	if ($action === 'getTransaction') {
+		$numrecords = $_REQUEST['numrecords'];
+		echo final_rest::getTransaction($numrecords);
+		exit;
+	}
+}
+
 class final_rest
 {
 
