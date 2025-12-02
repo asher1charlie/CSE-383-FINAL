@@ -1,0 +1,13 @@
+tr td {
+    cursor: pointer;
+    transition: scale 0.2s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+tr:hover td {
+    background-color: #9acd32;
+    scale: 1.1;
+}
+
+tbody tr {
+    border-radius: 5px;
+}

@@ -4,29 +4,23 @@ function getTransactions(num) {
     
     $.ajax({
         url: 'final.class.php',
-        type: 'GET',
+        method: 'GET',
         data: {
             action: 'getTransaction',
             numrecords: num
         },
         dataType: 'json',
-        success: function(response) {
-            console.log('successful call');
+    }).done(function(data) {
+        console.log('successful call');
 
-            if (response.status == 0) {
-                console.log('Success:', response.result);
-                displayTransactions(response.result);
+            if (data.status == 0) {
+                console.log('Success:', data.result);
+                displayTransactions(data.result);
             } else {
-                console.error('Error:', response.message);
+                console.error('Error:', data.message);
             }
-        },
-        error: function(xhr, status, error) {
-            console.log('AJAX Error Details:');
-            console.log('Status:', status);
-            console.log('Error:', error);
-            console.log('Response Text:', xhr.responseText);
-            console.log('Status Code:', xhr.status);
-        }
+    }).fail(function(error) {
+        console.log("Error: ", error.statusText);
     });
 }
 
@@ -34,7 +28,7 @@ function displayTransactions(transactions) {
     var tableBody = $('#table-body');
 
     transactions.forEach(function(transaction) {
-       var row = '<tr>' + 
+       var row = '<tr onclick="window.location.href=\'dashboard.html\'">' + 
             '<td>' + transaction.timestamp + '</td>' +
             '<td>' + transaction.weather1  + '</td>' + 
             '<td>' + transaction.weather2  + '</td>' + 
