@@ -1,0 +1,75 @@
+:root {
+    --primary-color: #7b7b7b;
+    --secondary-color: #cfdce7;
+    --accent-color: #a0a0a0;
+    --text-dark: #333;
+    --text-light: #666;
+    --hover-bg: #f7f7f7;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+    --shadow-md: 0 5px 15px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    transition: color 0.3s;
+}
+
+.navbar-brand:hover {
+    color: var(--accent-color);
+}
+
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease-in-out;
+    overflow: hidden;
+    background: white;
+    margin-bottom: 30px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    background-color: var(--hover-bg);
+}
+
+#subcard-items {
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    background: white;
+}
+
+.card:hover #landing-icon {
+    transform: scale(1.2) rotate(7deg);
+}
+
+#landing-icon {
+    font-size: 40px;
+    padding: 20px;
+    color: var(--primary-color);
+    transition: all 0.4s;
+}
+
+h6 {
+    font-size: 25px;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    background: rgba(255,255,255,0.95);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
