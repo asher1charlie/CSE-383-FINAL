@@ -1,11 +1,13 @@
 tr td {
+    border: none;
     cursor: pointer;
-    transition: scale 0.2s ease-in-out, background-color 0.3s ease-in-out;
+    transition: transform 0.2s ease-in-out, background-color 0.3s ease-in-out;
+    overflow: hidden;
 }
 
 tr:hover td {
-    background-color: #9acd32;
-    scale: 1.1;
+    background-color: rgb(244, 244, 244);
+    transform: translateY(-5px);
 }
 
 tbody tr {

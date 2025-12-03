@@ -5,11 +5,12 @@
         <title>Deano & Asher INC ©</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-[hash]" crossorigin="anonymous" referrerpolicy="no-referrer">
+        <link rel="stylesheet" href="hub.css">
     </head>
 <body>
     <div class="container-fluid">
         <div class="row justify-content-md-center">
-            <div class="col-md-8">
+            <div class="col-md-10">
                 <nav class="navbar navbar-expand-lg">
                     <a class="navbar-brand" href="landing.html"><i class="fa-solid fa-cloud-sun-rain"></i> API Solutions</a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,15 +37,47 @@
             </div>
         </div>
     </div>
-    <div class="container-fluid">
-        <div class="row justify-content-md-left">
-            <div class="col-md-4">
+    <div class="container-fluid" id="search">
+        <div class="row justify-content-md-center">
+            <div class="col-md-8">
                 <div class="card">
                     <div class="card-body">
-                        <i class="fa-regular fa-snowflake"></i>
-                        <h5 class="card-title">NEW! Weather Dashboard Technology</h5>
-                        <p class="card-text">A showcase portfolio by Dean & Asher</p>
-                        <a href="dashboard.html" class="btn btn-primary">To the Dashboard</a>
+                        <h3 class="card-title">Weather Search</h3>
+                        <form id="weatherForm">
+                            <div class="input-group-lg">
+                                <span class="locationmark"><i class="fa-solid fa-location-dot"></i></span>
+                                <input type="text" id="zipInput" placeholder="Enter your Zip Code (Ex. 45056)" maxlength="5">
+                                <button class="btn btn-primary" type="submit">Get Forecast</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid" id="results">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-title">
+                        <h7>Current Conditions</h7>
+                    </div>
+                    <div class="card-body">
+                        <h2 id="resultCity">City Name</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Weather Search</h3>
+                        <form id="weatherForm">
+                            <div class="input-group-lg">
+                                <span class="locationmark"><i class="fa-solid fa-location-dot"></i></span>
+                                <input type="text" id="zipInput" placeholder="Enter your Zip Code (Ex. 45056)" maxlength="5">
+                                <button class="btn btn-primary" type="submit">Get Forecast</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
