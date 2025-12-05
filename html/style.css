@@ -4,10 +4,17 @@
     --accent-color: #a0a0a0;
     --text-dark: #333;
     --text-light: #666;
-    --hover-bg: #f7f7f7;
+    --hover-bg: #f9f9f9;
     --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
     --shadow-md: 0 5px 15px rgba(0,0,0,0.1);
     --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 .navbar-brand {
@@ -31,9 +38,13 @@
     }
 }
 
+#main-landing-card {
+    height: 300px;
+}
+
 .card {
     border: none;
-    border-radius: 20px;
+    border-radius: 15px;
     box-shadow: var(--shadow-md);
     transition: all 0.2s ease-in-out;
     overflow: hidden;
@@ -42,7 +53,7 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: white;
+    background: var(--hover-bg);
     margin-bottom: 30px;
 
     /* animation properties */
@@ -55,18 +66,17 @@
 .card:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-lg);
-    background-color: var(--hover-bg);
+    background-color: white;
 }
 
 #subcard-items {
-    height: 280px;
+    height: 300px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     padding: 30px 20px;
-    background: white;
 }
 
 .card:hover #landing-icon {
@@ -89,6 +99,7 @@ h6 {
 }
 
 /* History Query */
+
 tr td:hover {
     cursor: pointer;
 }
@@ -100,19 +111,91 @@ table {
     overflow: hidden;
 }
 
-th {
-    align-items: center;
+.query-scroll {
+    border: none;
+    border-radius: 5px;
+    box-shadow: var(--shadow-sm);
+    padding: 5px;
+    width: 30px;
+    margin: 5px;
     justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
 }
+
+.query-scroll:hover {
+    box-shadow: var(--shadow-md);
+    background-color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.query-scroll-div {
+    gap: 20px;
+}
+
+/* Dashboard */
+
+#formGroup {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: 5px;
+}
+
+#formGroup > * {
+    display: flex;
+    padding: 5px;
+    border-radius: 7px;
+    border: none;
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+}
+
+input[type="text"] {
+    width: 40vw;
+    max-width: 250px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s;
+}
+
+input[type="text"]:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.btn {
+    white-space: nowrap;
+    min-width: 150px;
+}
+
+#dashboard-icon {
+    color: rgb(230, 65, 65);
+    font-size: 30px;
+    transition: all 0.3s;
+}
+
+.card:hover #dashboard-icon {
+    transform: scale(1.2) translateY(-1px);
+}
+
+#forecast-card {
+    height: 180px;
+}
+
+#chart-card {
+    height: 300px;
+}
+
+/* Footer */
 
 footer {
     background-color: var(--primary-color);
-    position: fixed;
+    margin-top: auto;
     bottom: 0;
     width: 100%;
     padding: 20px 0;
     text-align: center;
-    background: rgba(255,255,255,0.95);
+    background: rgba(255, 255, 255, 0);
     box-shadow: var(--shadow-sm);
     color: var(--text-dark);
     font-size: 0.9rem;

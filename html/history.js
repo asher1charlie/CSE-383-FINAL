@@ -1,3 +1,8 @@
+
+$(document).ready(function() {
+    getTransactions(5);
+});
+
 function getTransactions(num) {
 
     console.log('num=', num);
@@ -37,5 +42,3 @@ function displayTransactions(transactions) {
         tableBody.append(row);
     });
 }
-
-getTransactions(5);

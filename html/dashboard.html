@@ -6,7 +6,6 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-[hash]" crossorigin="anonymous" referrerpolicy="no-referrer">
         <link rel="stylesheet" href="style.css">
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     </head>
     <body>
         <div class="container-fluid">
@@ -45,10 +44,10 @@
                         <div class="card-body">
                             <h3 class="card-title">Weather Search</h3>
                             <form id="weatherForm">
-                                <div class="input-group-lg">
-                                    <span class="locationmark"><i class="fa-solid fa-location-dot"></i></span>
+                                <div class="input-group-lg" id="formGroup">
+                                    <span class="locationmark"><i class="fa-solid fa-location-dot" id="dashboard-icon"></i></span>
                                     <input type="text" id="zipInput" placeholder="Enter your Zip Code (Ex. 45056)" maxlength="5">
-                                    <button class="btn btn-primary" type="submit">Get Forecast</button>
+                                    <button class="btn btn-primary btn-nowrap" id="getWeatherButton" type="button">Get Forecast</button>
                                 </div>
                             </form>
                         </div>
@@ -77,7 +76,7 @@
                 <div class="col-md-8">
                     <div class="row justify-content-md-center">
                         <div class="col-md-12">
-                            <div class="card" id="chartCard">
+                            <div class="card" id="chart-card">
                                 <div class="card-title">
                                     7 Day Weather Forecast
                                 </div>
@@ -89,51 +88,93 @@
                     </div>
                     <div class="row justify-content-md-center">
                         <div class="col-md">
-                            <div class="card" id="7dforecast">
+                            <div class="card" id="forecast-card">
                                 <div class="card-title">
                                     Today+1
                                 </div>
+                                <div class="card-body" id="forecast-weather-d1">
+                                    weather
+                                </div>
+                                <div class="card-body" id="icon-d1">
+                                    icon img
+                                </div>
                             </div>
                         </div>
                         <div class="col-md">
-                            <div class="card" id="7dforecast">
+                            <div class="card" id="forecast-card">
                                 <div class="card-title">
                                     Today+2
                                 </div>
+                                <div class="card-body" id="forecast-weather-d2">
+                                    weather
+                                </div>
+                                 <div class="card-body" id="icon-d2">
+                                    icon img
+                                </div>
                             </div>
                         </div>
                         <div class="col-md">
-                            <div class="card" id="7dforecast">
+                            <div class="card" id="forecast-card">
                                 <div class="card-title">
                                     Today+3
                                 </div>
+                                <div class="card-body" id="forecast-weather-d3">
+                                    weather
+                                </div>
+                                 <div class="card-body" id="icon-d3">
+                                    icon img
+                                </div>
                             </div>
                         </div>
                         <div class="col-md">
-                            <div class="card" id="7dforecast">
+                            <div class="card" id="forecast-card">
                                 <div class="card-title">
                                     Today+4
                                 </div>
+                                <div class="card-body" id="forecast-weather-d4">
+                                    weather
+                                </div>
+                                 <div class="card-body" id="icon-d4">
+                                    icon img
+                                </div>
                             </div>
                         </div>
                         <div class="col-md">
-                            <div class="card" id="7dforecast">
+                            <div class="card" id="forecast-card">
                                 <div class="card-title">
                                     Today+5
                                 </div>
-                            </div>
-                        </div>
-                        <div class="col-md">
-                            <div class="card" id="7dforecast">
-                                <div class="card-title">
-                                    Today+6
+                                <div class="card-body" id="forecast-weather-d5">
+                                    weather
+                                </div>
+                                 <div class="card-body" id="icon-d5">
+                                    icon img
                                 </div>
                             </div>
                         </div>
                         <div class="col-md">
-                            <div class="card" id="7dforecast">
+                            <div class="card" id="forecast-card">
+                                <div class="card-title">
+                                    Today+6
+                                </div>
+                                <div class="card-body" id="forecast-weather-d6">
+                                    weather
+                                </div>
+                                 <div class="card-body" id="icon-d6">
+                                    icon img
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md">
+                            <div class="card" id="forecast-card">
                                 <div class="card-title">
                                     Today+7
+                                </div>
+                                <div class="card-body" id="forecast-weather-d7">
+                                    weather
+                                </div>
+                                 <div class="card-body" id="icon-d7">
+                                    icon img
                                 </div>
                             </div>
                         </div>
@@ -142,6 +183,9 @@
             </div>
         </div>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="dashboard.js"></script>
     </body>
     <footer>
     <p>&copy; 2025 DiCarlo & Nguapha Portfolio Project, Powered by OpenStack</p>

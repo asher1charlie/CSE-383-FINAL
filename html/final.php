@@ -18,7 +18,6 @@ require_once "RestServer.php";
 // Kurt Johnson
 // with linux function code by Scott Campbell
 
-
 // $method=$_REQUEST["method"];
 // example request: http://path/to/resource/rest/api/vi/sayHello?&name=World
 //
