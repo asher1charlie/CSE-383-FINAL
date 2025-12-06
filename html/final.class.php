@@ -299,6 +299,7 @@ class final_rest
 				$retData["status"] = 0;
 				$retData["message"] = "";
 				$retData["result"] = $data;
+				$retData["url"] = $url;
 			} else {
 				$retData["status"] = 1;
 				$retData["message"] = "Open-Meteo encode API request failed";
@@ -340,6 +341,7 @@ class final_rest
 				$retData["status"] = 0;
 				$retData["message"] = "";
 				$retData["result"] = $data;
+				$retData["url"] = $url;
 			} else {
 				$retData["status"] = 1;
 				$retData["message"] = "Open Weather encode API request failed";

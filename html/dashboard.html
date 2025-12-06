@@ -43,13 +43,13 @@
                     <div class="card">
                         <div class="card-body">
                             <h3 class="card-title">Weather Search</h3>
-                            <form id="weatherForm">
+                            <div id="weatherForm">
                                 <div class="input-group-lg" id="formGroup">
                                     <span class="locationmark"><i class="fa-solid fa-location-dot" id="dashboard-icon"></i></span>
                                     <input type="text" id="zipInput" placeholder="Enter your Zip Code (Ex. 45056)" maxlength="5">
                                     <button class="btn btn-primary btn-nowrap" id="getWeatherButton" type="button">Get Forecast</button>
                                 </div>
-                            </form>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -58,15 +58,24 @@
         <div class="container" id="results">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="card">
+                    <div class="card" id="main-dash-card">
                         <div class="card-title">
                             <h4>Current Conditions</h4>
                         </div>
                         <div class="card-body">
-                            <h5 id="resultCity">City Name</h5>
+                            <h4 id="resultCity">City Name</h4>
                         </div>
                         <div class="card-body">
-                            <h5 id="resultTemp">Temp</h5>
+                            <div class="row justify-content-md-center">
+                                <div class="col-md">
+                                    <h4 id="resultTemp1">Temp1</h4>
+                                    <h5 id="resultWeather1">weather1</h5>
+                                </div>
+                                <div class="col-md">
+                                    <h4 id="resultTemp2">Temp2</h4>
+                                    <h5 id="resultWeather2">weather2</h5>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-text">
                             <span id="resultSummary">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer aliquet mauris at commodo consequat. In at ante ut arcu venenatis pretium. Aenean quis erat ipsum. Maecenas congue ultricies diam. Nam porta consectetur mauris et dignissim. Sed sem dolor, pulvinar sit amet finibus id, venenatis ut velit. Sed interdum consequat tempor. Integer ut vehicula neque. Sed vitae varius turpis. Mauris bibendum congue semper. Praesent elementum nulla eget lorem maximus, et pretium odio suscipit. Vivamus gravida ornare tristique. Vestibulum et odio at libero imperdiet lobortis.</span>
@@ -81,7 +90,7 @@
                                     7 Day Weather Forecast
                                 </div>
                                 <div class="card-body">
-                                    <canvas id="weatherChart"></canvas>
+                                    <canvas class="myChart" id="weatherChart"></canvas>
                                 </div>
                             </div>
                         </div>
@@ -89,92 +98,79 @@
                     <div class="row justify-content-md-center">
                         <div class="col-md">
                             <div class="card" id="forecast-card">
-                                <div class="card-title">
-                                    Today+1
-                                </div>
-                                <div class="card-body" id="forecast-weather-d1">
-                                    weather
+                                <div class="card-title" id="forecast-date1">
+                                    <!-- Day of the Week -->
                                 </div>
                                 <div class="card-body" id="icon-d1">
-                                    icon img
+                                    <!-- Weather icon -->
+                                </div>
+                                <div class="card-body" id="forecast-weather-d1">
+                                    <h6></h6>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md">
                             <div class="card" id="forecast-card">
-                                <div class="card-title">
-                                    Today+2
+                                <div class="card-title" id="forecast-date2">
+                                    <!-- Day of the Week -->
+                                </div>
+                                <div class="card-body" id="icon-d2">
+                                    <!-- Weather icon -->
                                 </div>
                                 <div class="card-body" id="forecast-weather-d2">
-                                    weather
-                                </div>
-                                 <div class="card-body" id="icon-d2">
-                                    icon img
+                                    <h6></h6>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md">
                             <div class="card" id="forecast-card">
-                                <div class="card-title">
-                                    Today+3
+                                <div class="card-title" id="forecast-date3">
+                                    <!-- Day of the Week -->
+                                </div>
+                                <div class="card-body" id="icon-d3">
+                                    <!-- Weather icon -->
                                 </div>
                                 <div class="card-body" id="forecast-weather-d3">
-                                    weather
-                                </div>
-                                 <div class="card-body" id="icon-d3">
-                                    icon img
+                                    <h6></h6>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md">
                             <div class="card" id="forecast-card">
-                                <div class="card-title">
-                                    Today+4
+                                <div class="card-title" id="forecast-date4">
+                                    <!-- Day of the Week -->
+                                </div>
+                                <div class="card-body" id="icon-d4">
+                                    <!-- Weather icon -->
                                 </div>
                                 <div class="card-body" id="forecast-weather-d4">
-                                    weather
-                                </div>
-                                 <div class="card-body" id="icon-d4">
-                                    icon img
+                                    <h6></h6>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md">
                             <div class="card" id="forecast-card">
-                                <div class="card-title">
-                                    Today+5
+                                <div class="card-title" id="forecast-date5">
+                                    <!-- Day of the Week -->
+                                </div>
+                                <div class="card-body" id="icon-d5">
+                                    <!-- Weather icon -->
                                 </div>
                                 <div class="card-body" id="forecast-weather-d5">
-                                    weather
-                                </div>
-                                 <div class="card-body" id="icon-d5">
-                                    icon img
+                                    <h6></h6>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md">
                             <div class="card" id="forecast-card">
-                                <div class="card-title">
-                                    Today+6
+                                <div class="card-title" id="forecast-date6">
+                                    <!-- Day -->
+                                </div>
+                                <div class="card-body" id="icon-d6">
+                                    <!-- weather icon -->
                                 </div>
                                 <div class="card-body" id="forecast-weather-d6">
-                                    weather
-                                </div>
-                                 <div class="card-body" id="icon-d6">
-                                    icon img
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md">
-                            <div class="card" id="forecast-card">
-                                <div class="card-title">
-                                    Today+7
-                                </div>
-                                <div class="card-body" id="forecast-weather-d7">
-                                    weather
-                                </div>
-                                 <div class="card-body" id="icon-d7">
-                                    icon img
+                                    <h6></h6>
                                 </div>
                             </div>
                         </div>

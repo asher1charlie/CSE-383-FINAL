@@ -15,6 +15,7 @@ body {
     flex-direction: column;
     min-height: 100vh;
     overflow-x: hidden;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
 .navbar-brand {
@@ -94,8 +95,16 @@ h2 {
     padding: 20px;
 }
 
+h4 {
+    font-size: 30px;
+}
+
+h5 {
+    font-size: 18px;
+}
+
 h6 {
-    font-size: 25px;
+    font-size: 15px;
 }
 
 /* History Query */
@@ -135,11 +144,20 @@ table {
 
 /* Dashboard */
 
+#results {
+    display: none;
+}
+
+#results.show {
+    display: block;
+}
+
 #formGroup {
     justify-content: center;
     align-items: center;
     display: flex;
     gap: 5px;
+    height: 100px;
 }
 
 #formGroup > * {
@@ -180,10 +198,53 @@ input[type="text"]:hover {
 
 #forecast-card {
     height: 180px;
+    transition: all 0.3s;
+}
+
+#forecast-card:hover {
+    cursor: pointer;
+}
+
+#forecase-card.clicked {
+    transform: scale(0.9);
+    box-shadow: var(--shadow-sm);
 }
 
 #chart-card {
-    height: 300px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+}
+
+.card-title {
+    padding: 15px 20px 10px 20px;
+    margin: 0;
+}
+
+#chart-card .card-body {
+    flex: 1;
+    padding: 10px 20px 10px 20px;
+    display: flex;
+    align-items: stretch;
+    justify-content: stretch;
+    width: 100%;
+    position: relative;
+}
+
+#weatherChart {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+
+}
+
+#resultTemp1, #resultTemp2, #resultWeather1, #resultWeather2 {
+    white-space: nowrap;
+}
+
+#weather-icon {
+    font-size: 30px;
 }
 
 /* Footer */
