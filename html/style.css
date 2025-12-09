@@ -1,16 +1,16 @@
 :root {
-    --primary-color: #7b7b7b;
-    --secondary-color: #cfdce7;
-    --accent-color: #a0a0a0;
-    --text-dark: #333;
-    --text-light: #666;
-    --hover-bg: #f9f9f9;
+    --primary-text: #000000;
+    --text-accent: #fff;
+    --primary-color: #93BFCF;
+    --card-primary-color: #BDCDD6;
+    --card-accent-color: #6096B4;
     --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
     --shadow-md: 0 5px 15px rgba(0,0,0,0.1);
     --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
 }
 
 body {
+    background-color: var(--primary-color);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -18,14 +18,32 @@ body {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
-.navbar-brand {
-    font-size: 1.5rem;
-    color: var(--primary-color);
-    transition: color 0.3s;
+.btn-custom {
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary-color);
+    color: var(--text-accent);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s;
 }
 
-.navbar-brand:hover {
-    color: var(--accent-color);
+.btn-custom:hover {
+    background-color: var(--card-primary-color);
+    box-shadow: var(--shadow-lg);
+    color: var(--primary-text);
+}
+
+#navbar-id {
+    background-color: #7497a4;
+}
+
+.custom-navbar *, .custom-navbar a {
+    color: var(--primary-text);
+    transition: all 0.3s;
+}
+
+.custom-navbar *:hover, .custom-navbar a:hover {
+    color: rgb(83, 83, 83);
 }
 
 @keyframes slideInFromBottom {
@@ -54,8 +72,9 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: var(--hover-bg);
+    background: var(--card-primary-color);
     margin-bottom: 30px;
+    color: var(--primary-text);
 
     /* animation properties */
     animation-name: slideInFromBottom;
@@ -67,11 +86,12 @@ body {
 .card:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-lg);
-    background-color: white;
+    background-color: var(--card-accent-color);
+    color: var(--text-accent);
 }
 
 #subcard-items {
-    height: 300px;
+    height: 250px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -82,17 +102,31 @@ body {
 
 .card:hover #landing-icon {
     transform: scale(1.2) rotate(7deg);
+    color: var(--text-accent);
 }
 
 #landing-icon {
     font-size: 40px;
     padding: 20px;
-    color: var(--primary-color);
+    color: var(--primary-text);
     transition: all 0.4s;
+}
+
+#resultSummary {
+    margin: 10px 0;
+    padding: 20px 30px;
+    display: block;
+    border-radius: 16px;
+    text-align: left;
+}
+
+#resultSummary strong {
+    font-weight: 600;
 }
 
 h2 {
     padding: 20px;
+    color: var(--primary-text);
 }
 
 h4 {
@@ -107,39 +141,19 @@ h6 {
     font-size: 15px;
 }
 
-/* History Query */
-
-tr td:hover {
-    cursor: pointer;
+#source1, #source2 {
+    font-size: 10px;
 }
+
+/* History Query */
 
 table {
     border-collapse: separate;
     border-spacing: 0;
     border-radius: 10px;
     overflow: hidden;
-}
-
-.query-scroll {
-    border: none;
-    border-radius: 5px;
-    box-shadow: var(--shadow-sm);
-    padding: 5px;
-    width: 30px;
-    margin: 5px;
-    justify-content: center;
-    align-items: center;
-    transition: all 0.2s;
-}
-
-.query-scroll:hover {
     box-shadow: var(--shadow-md);
-    background-color: var(--accent-color);
-    transform: scale(1.1);
-}
-
-.query-scroll-div {
-    gap: 20px;
+    color: var(--primary-text);
 }
 
 /* Dashboard */
@@ -187,7 +201,7 @@ input[type="text"]:hover {
 }
 
 #dashboard-icon {
-    color: rgb(230, 65, 65);
+    color: rgb(235, 83, 83);
     font-size: 30px;
     transition: all 0.3s;
 }
@@ -196,25 +210,56 @@ input[type="text"]:hover {
     transform: scale(1.2) translateY(-1px);
 }
 
-#forecast-card {
-    height: 180px;
-    transition: all 0.3s;
+#main-dash-card {
+    height: 100%;
 }
 
-#forecast-card:hover {
+.forecast-card {
+    height: 150px;
+    transition: all 0.3s;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+}
+
+.forecast-day {
+    font-size: 18px;
+    margin-bottom: 6px;
+    padding: 0;
+}
+
+.forecast-icon {
+    padding: 0;
+}
+
+.forecast-description h6 {
+    margin: 4px 0 0 0;
+}
+
+.forecast-card:hover {
     cursor: pointer;
 }
 
-#forecase-card.clicked {
-    transform: scale(0.9);
-    box-shadow: var(--shadow-sm);
+.forecast-description {
+    height: 36px;
+    line-height: 1.1em;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 0 4px;
 }
 
 #chart-card {
     height: 400px;
     display: flex;
     flex-direction: column;
-    padding: 5px;
+    padding: 20px;
 }
 
 .card-title {
@@ -247,17 +292,82 @@ input[type="text"]:hover {
     font-size: 30px;
 }
 
+#zipcode-search {
+    color: rgb(209, 71, 71);
+}
+
+/* Personal Pages */
+
+#img-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#img-container img {
+    display: block;
+    width: 300px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: all 0.2s;
+}
+
+img:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.social-icons {
+    justify-content: center;
+    padding: 20px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+}
+
+.social-icons i {
+    font-size: 44px;
+    transition: all 0.2s;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.social-icons i:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+.about-me {
+    justify-content: center;
+    align-items: center;
+}
+
+.about-me * {
+    padding: 5px;
+}
+
+#main-personal-card ul, #main-personal-card h3, #main-personal-card p {
+    text-align: left;
+    list-style-position: inside;
+    padding-left: 0px;
+}
+
+#main-personal-card li {
+    text-align: left;
+}
+
 /* Footer */
 
 footer {
-    background-color: var(--primary-color);
     margin-top: auto;
     bottom: 0;
     width: 100%;
     padding: 20px 0;
+    justify-content: center;
     text-align: center;
     background: rgba(255, 255, 255, 0);
     box-shadow: var(--shadow-sm);
-    color: var(--text-dark);
+    background-color: #7497a4;
     font-size: 0.9rem;
 }

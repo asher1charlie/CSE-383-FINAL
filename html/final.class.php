@@ -13,23 +13,19 @@ if (isset($_REQUEST['action'])) {
 		exit;
 	}
 
-	if ($action === 'getGeocode') {
-		$zipcode = $_REQUEST['zipcode'];
-		echo final_rest::getGeocode($zipcode);
+	if ($action === 'addTransaction') {
+		$request = $_REQUEST['request'];
+		$weather1 = $_REQUEST['weather1'];
+		$weather2 = $_REQUEST['weather2'];
+		$openai1 = $_REQUEST['openai1'];
+		$forecast = $_REQUEST['forecast'];
+		echo final_rest::addTransaction($request, $weather1, $weather2, $openai1, $forecast);
 		exit;
 	}
 
-	if ($action === 'getMeteo') {
-		$lat = $_REQUEST['lat'];
-		$lon = $_REQUEST['lon'];
-		echo final_rest::getMeteo($lat, $lon);
-		exit;
-	}
-
-	if ($action === 'getOW') {
-		$lat = $_REQUEST['lat'];
-		$lon = $_REQUEST['lon'];
-		echo final_rest::getOW($lat, $lon);
+	if ($action === 'getTransactionById') {
+		$logid = $_REQUEST['logid'];
+		echo final_rest::getTransactionById($logid);
 		exit;
 	}
 }
@@ -161,9 +157,10 @@ class final_rest
  *     }
  *
  */
-  public static function addTransaction ($request, $weather1, $weather2, $openai) {
+  public static function addTransaction ($request, $weather1, $weather2, $openai1, $forecast) {
+		$retData = array();
 		try {
-			EXEC_SQL("insert into transactions (request, weather1, weather2, openai1) values (?,?,?,?)", $request, $weather1, $weather2, $openai);
+			EXEC_SQL("insert into transactions (request, weather1, weather2, openai1, forecast) values (?,?,?,?,?)", $request, $weather1, $weather2, $openai1, $forecast);
 			$retData["status"] = 0;
 			$retData["message"] = "Transactions entry added for request: '$request'";
 		} catch (Exception $e) {
@@ -210,6 +207,7 @@ class final_rest
  *
  */
   public static function getTransaction ($numrecords) {
+		$retData = array();
 		try {
 			if (is_numeric($numrecords)) {
 				$numrecords = (int)$numrecords;
@@ -225,153 +223,40 @@ class final_rest
 			$retData["status"] = 1;
 			$retData["message"] = $e->getMessage();
 		}
-		return json_encode ($retData);
-  }
-
+			return json_encode ($retData);
+  	}
 
 /**
- * @api /api/v1/getGeocode/
- * @apiName getGeocode
- * @apiDescription Proxy for Open-Meteo Geocoding API
+ * @api	/api/v1/getTransactionById
+ * @apiName getTransactionById
+ * @apiDescription Retrieve a single transaction by logid
  * 
- * @apiParam {string} zipcode
+ * @apiParam {Integer} logid
  * 
  * @apiSuccess {Integer} status
- * @apiSuccess {string} message
- * @apiSuccess {object} result
+ * @apiSuccess {String} message
+ * @apiSuccess {Object} result
  */
-	public static function getGeocode($zipcode) {
+ public static function getTransactionById ($logid) {
 		$retData = array();
+ 
+		$result = GET_SQL("SELECT * FROM transactions WHERE logid = $logid");
+
 		try {
-			$url = "https://geocoding-api.open-meteo.com/v1/search?name=" . urlencode($zipcode) . "&count=1&format=json";
-
-			$response = file_get_contents($url);
-
-			if ($response !== false) {
-				$data = json_decode($response, true);
+			if (count($result) > 0) {
+				$retData["result"] = $result[0];
 				$retData["status"] = 0;
 				$retData["message"] = "";
-				$retData["result"] = $data;
 			} else {
 				$retData["status"] = 1;
-				$retData["message"] = "Zipcode encode API request failed";
+				$retData["message"] = "No transaction found with logid: $logid";
 			}
+
 		} catch (Exception $e) {
 			$retData["status"] = 1;
-			$retData["message"] = $e->getMessage();
+        	$retData["message"] = $e->getMessage();
 		}
 		return json_encode($retData);
 	}
-
-/**
- * @api /api/v1/getMeteo/
- * @apiname getMeteo
- * @apiDescription Retrieve OpenMeteo Json
- * 
- * @apiParam
- * 
- * @apiSuccess
- * 
- * @apiSuccessExample Success-Response:
- * 		
- */
-	public static function getMeteo($lat, $lon) {
-		try {
-			$url = "https://api.open-meteo.com/v1/forecast?latitude=" . urlencode($lat) . 
-				"&longitude=" . urlencode($lon) .
-				"&current_weather=true&temperature_unit=fahrenheit&windspeed_unit=mph" . 
-				"&hourly=temperature_2m,precipitation_probability,weathercode" . 
-				"&daily=temperature_2m_max,temperature_2m_min,weathercode&timezone=auto";
-			
-			$ch = curl_init();
-			curl_setopt_array($ch, [
-				CURLOPT_URL				=> $url,
-				CURLOPT_RETURNTRANSFER	=> true,
-				CURLOPT_FOLLOWLOCATION	=> true,
-			]);
-
-			$response = curl_exec($ch);
-			$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-			curl_close($ch);
-
-			if ($httpCode == 200) {
-				$data = json_decode($response, true);
-				$retData["status"] = 0;
-				$retData["message"] = "";
-				$retData["result"] = $data;
-				$retData["url"] = $url;
-			} else {
-				$retData["status"] = 1;
-				$retData["message"] = "Open-Meteo encode API request failed";
-				$retData["url"] = $url;
-			}
-		} catch (Exception $e) {
-			$retData["status"] = 1;
-			$retData["message"] = $e->getMessage();
-		}
-		return json_encode($retData);
-	}
-
-/**
- * @api /api/v1/getOW/
- */
-	public static function getOW($lat, $lon) {
-		try {
-			$url = "https://api.openweathermap.org/data/2.5/weather?lat=" . urlencode($lat) .
-				"&lon=" . urlencode($lon) . "&appid=" . 
-				"8fdd631e8acc7b0d359ca33c45827fb0" . 
-				"&units=imperial";
-
-			$ch = curl_init();
-			curl_setopt_array($ch, [
-				CURLOPT_URL				=> $url,
-				CURLOPT_RETURNTRANSFER	=> true,
-				CURLOPT_FOLLOWLOCATION	=> true,
-				CURLOPT_SSL_VERIFYPEER	=> false,
-				CURLOPT_TIMEOUT			=> 10,
-			]);
-
-			$response = curl_exec($ch);
-			$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-			$curlError = curl_error($ch);
-			curl_close($ch);
-
-			if ($response !== false && $httpCode == 200) {
-				$data = json_decode($response, true);
-				$retData["status"] = 0;
-				$retData["message"] = "";
-				$retData["result"] = $data;
-				$retData["url"] = $url;
-			} else {
-				$retData["status"] = 1;
-				$retData["message"] = "Open Weather encode API request failed";
-				$retData["url"] = $url;
-				$retData["curl_error"] = $curlError;
-				$retData["response"] = substr($response, 0, 500);
-			}
-		} catch (Exception $e) {
-			$retData["status"] = 1;
-			$retData["message"] = $e->getMessage();
-		}
-		return json_encode($retData);
-	}
-
-/**
- * @api /api/v1/getAI/
- * @apiname getAI
- * @apiDescription Retrieve AI Summary
- * 
- * @apiParam 
- * 
- * @apiSuccess
- * 
- * @apiSuccessExample Success-Response:
- * 		HTTP/1.1 200 OK
- * 		{
- * 			json response
- * 		}
- */
-
-
 }
 

@@ -11,9 +11,9 @@
     </head>
     <body>
         <div class="container-fluid">
-            <div class="row justify-content-md-center">
+            <div class="row justify-content-md-center" id="navbar-id">
                 <div class="col-md-10">
-                    <nav class="navbar navbar-expand-lg">
+                    <nav class="navbar navbar-expand-lg custom-navbar">
                         <a class="navbar-brand" href="landing.html"><i class="fa-solid fa-cloud-sun-rain"></i> API Solutions</a>
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
@@ -50,6 +50,7 @@
                                     <thead>
                                         <tr>
                                             <th scope="col">Timestamp</th>
+                                            <th scope="col">Request</th>
                                             <th scope="col">Dataset 1</th>
                                             <th scope="col">Dataset 2</th>
                                             <th scope="col">OpenAi Response</th>
@@ -61,10 +62,6 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                            </div>
-                            <div class="query-scroll-div">
-                                <button type="button" class="query-scroll" id="history-prev">&lt;</button>
-                                <button type="button" class="query-scroll" id="history-next">></button>
                             </div>
                         </div>
                     </div>
