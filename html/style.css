@@ -9,6 +9,10 @@
     --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
 }
 
+html {
+    scrollbar-width: none;
+}
+
 body {
     background-color: var(--primary-color);
     display: flex;
@@ -43,7 +47,7 @@ body {
 }
 
 .custom-navbar *:hover, .custom-navbar a:hover {
-    color: rgb(83, 83, 83);
+    color: rgb(221, 221, 221);
 }
 
 @keyframes slideInFromBottom {
@@ -326,6 +330,14 @@ img:hover {
     justify-content: center;
 }
 
+.card:hover a {
+    color: var(--text-accent);
+}
+
+.social-icons a {
+    color: black;
+}
+
 .social-icons i {
     font-size: 44px;
     transition: all 0.2s;
@@ -336,6 +348,7 @@ img:hover {
 .social-icons i:hover {
     transform: scale(1.05);
     box-shadow: var(--shadow-lg);
+    color: #dadada;
 }
 
 .about-me {
